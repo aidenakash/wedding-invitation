@@ -1,0 +1,903 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #b03f59;
+  --foil: linear-gradient(100deg, #a63a55 20%, #e07f93 45%, #b84a62 60%, #a63a55 85%);
+}
+
+body {
+  background: linear-gradient(#fde5e1, #fff8f2 60%, #fdeae6) fixed #fff4ef;
+  color: #5c3a40;
+  line-height: 1.8;
+  text-align: center;
+  overflow-x: hidden;
+  font-family: var(--font-latin), var(--font-tamil), serif;
+}
+
+body:has(.cover:not(.opened)) {
+  overflow: hidden;
+}
+
+main[lang="ta"] {
+  font-size: .92rem;
+}
+
+main[lang="en"] {
+  font-size: 1.15rem;
+}
+
+.script {
+  font-family: var(--font-script), var(--font-tamil), cursive;
+}
+
+.big {
+  font-size: 3.2rem;
+  line-height: 1.4;
+  padding: 0 .5rem;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.foil {
+  background: var(--foil) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.name {
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+main[lang="en"] .name {
+  font-family: var(--font-script), cursive;
+  font-size: 2.6rem;
+}
+
+.hello {
+  font-size: 1.6rem;
+  color: var(--gold);
+  line-height: 1.7;
+}
+
+.greet>*,
+.verse>* {
+  animation: rise .7s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.greet> :nth-child(2),
+.verse> :nth-child(2) {
+  animation-delay: .15s;
+}
+
+.greet> :nth-child(3) {
+  animation-delay: .3s;
+}
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  width: min(56rem, 100% - 2rem);
+  margin: 0 auto;
+  padding: 4.5rem 0 3rem;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.reveal {
+  display: grid;
+  min-width: 0;
+  opacity: 0;
+  translate: 0 50px;
+  filter: blur(8px);
+  transition: opacity .6s, translate .7s cubic-bezier(.2, .9, .2, 1), filter .6s;
+}
+
+.reveal.show {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  min-width: 0;
+  padding: 2.25rem 1.25rem;
+  border-radius: 1.5rem;
+  border: 1px solid #ee8fa366;
+  background: radial-gradient(14rem circle at var(--gx, 50%) var(--gy, -20%), #ffffffcc, transparent 70%), #ffffff8c;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 45px #b84a6226;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .15s ease-out;
+}
+
+.mono {
+  width: min(18rem, 80%);
+  aspect-ratio: 4/3;
+  background: var(--foil) 0 0 / 250% 100%;
+  -webkit-mask: url(/monogram.png) center / contain no-repeat;
+  mask: url(/monogram.png) center / contain no-repeat;
+  animation: shine 3s linear infinite;
+}
+
+.flip {
+  display: grid;
+  width: 100%;
+  min-height: 12rem;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform .7s cubic-bezier(.3, 1.3, .5, 1);
+}
+
+.flip.on {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.face small {
+  color: var(--gold);
+}
+
+.tools {
+  position: fixed;
+  top: .75rem;
+  right: .75rem;
+  z-index: 30;
+  display: flex;
+  gap: .5rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: .45rem 1.5rem;
+  border-radius: 99px;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: #ffffffc0;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #b84a6244;
+}
+
+.pill:active {
+  transform: scale(.94);
+}
+
+.pill.solid {
+  background: var(--foil) 0 0 / 250% 100%;
+  color: #fff;
+  font-weight: 600;
+  animation: shine 3s linear infinite;
+}
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+.fly {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  color: #e0486f;
+  font-size: 1.3rem;
+  animation: up 1s ease-out forwards;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  align-content: safe center;
+  overflow-y: auto;
+  padding: 4rem 1rem 1rem;
+  background: linear-gradient(#fde5e1, #fff8f2);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .9s cubic-bezier(.8, 0, .2, 1), visibility 0s .9s;
+}
+
+.cover .box {
+  width: min(24rem, 100%);
+}
+
+.cover.opened {
+  clip-path: inset(50% 0 50% 0);
+  visibility: hidden;
+}
+
+.scratch {
+  position: relative;
+  width: 100%;
+  padding: 1rem .5rem 3rem;
+}
+
+.scratch canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: .75rem;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity .6s;
+}
+
+.scratch canvas.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.link {
+  position: absolute;
+  bottom: .5rem;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  min-height: 5rem;
+}
+
+.count div {
+  display: flex;
+  flex-direction: column;
+}
+
+.count b {
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.count span {
+  font-size: .75rem;
+}
+
+@keyframes shine {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(6px);
+  }
+}
+
+@keyframes up {
+  to {
+    translate: var(--dx) -160px;
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Photo gallery: arch frame, mella zoom + fade */
+.gallery {
+  position: relative;
+  justify-self: center;
+  width: min(24rem, 100%);
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 12rem 12rem 1.5rem 1.5rem;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+
+.gallery:empty {
+  display: none;
+}
+
+.gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.12;
+  transition: opacity 1s, scale 5s ease-out;
+}
+
+.gallery img.on {
+  opacity: 1;
+  scale: 1;
+}
+
+.reveal:empty {
+  display: none;
+}
+
+
+/* Flower garden */
+.garden {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -2rem;
+  width: .8rem;
+  height: 1.1rem;
+  border-radius: 100% 0;
+  background: #ee8fa3;
+  opacity: .65;
+  animation: fall linear infinite;
+}
+
+.petal:nth-of-type(even) {
+  background: #f7b7a3;
+}
+
+.cover {
+  isolation: isolate;
+}
+
+@keyframes sway {
+  to {
+    transform: rotate(7deg) scale(1.04);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: .82;
+  }
+}
+
+@keyframes fall {
+  to {
+    translate: 6rem 108vh;
+    rotate: 540deg;
+  }
+}
+
+/* First page portrait */
+.cover {
+  isolation: isolate;
+}
+
+.cover .big {
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.cover .box {
+  gap: .4rem;
+}
+
+.portrait {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: min(12rem, 65%);
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 10rem 10rem 1rem 1rem;
+  border: 2px solid #c9a24a;
+  outline: 1px solid #c9a24a88;
+  outline-offset: 6px;
+  margin-bottom: .75rem;
+  background: #fffaf5;
+}
+
+.portrait img {
+  width: 88%;
+  animation: appear 2s ease-out both;
+}
+
+.portrait.real img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: appear 2s ease-out both, zoom 9s ease-in-out infinite alternate;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes zoom {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Pakkathu roja maalai */
+.toran {
+  position: absolute;
+  top: -6px;
+  display: flex;
+  gap: .25rem;
+  align-items: flex-start;
+}
+
+.toran.left {
+  left: .25rem;
+}
+
+.toran.right {
+  right: .25rem;
+  flex-direction: row-reverse;
+}
+
+.string {
+  width: clamp(1.6rem, 4vw, 3.8rem);
+  transform-origin: top;
+  animation: swing-toran 4s ease-in-out infinite alternate;
+}
+
+.string svg {
+  width: 100%;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .string {
+    width: 1.4rem;
+    opacity: .6;
+  }
+
+  .string:nth-child(n+2) {
+    display: none;
+  }
+}
+
+@keyframes swing-toran {
+  from {
+    rotate: -1.5deg;
+  }
+
+  to {
+    rotate: 1.5deg;
+  }
+}
+
+/* Readable names + cover fits one screen */
+.cover .portrait,
+.cover .couple {
+  width: min(14rem, 60%, 30svh);
+}
+
+.cover .box {
+  gap: .25rem;
+  padding-block: 1.25rem;
+}
+
+.cover .hello {
+  font-size: 1.3rem;
+}
+
+.cover .big {
+  font-size: 2.2rem;
+  line-height: 1.35;
+}
+
+main[lang="en"] .name {
+  font-family: var(--font-script), serif;
+  font-size: 1.9rem;
+}
+
+main[lang="ta"] .script {
+  font-family: var(--font-tamil), serif;
+  font-weight: 700;
+}
+
+/* Cover: laptop-la rendu column, phone-la ore column */
+.cover {
+  align-content: safe center;
+  padding: 4.5rem 1rem 1.5rem;
+}
+
+.cover .box {
+  width: min(24rem, 100%);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.hello span {
+  display: block;
+}
+
+.cover .big {
+  font-size: 2.3rem;
+  line-height: 1.6;
+  padding: 0 .5rem;
+}
+
+.cover .pill.solid {
+  margin-top: .75rem;
+}
+
+@media (min-width: 900px) {
+  .cover .box {
+    width: min(52rem, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+
+  .cover .portrait,
+  .cover .couple {
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+}
+
+.tools {
+  top: auto;
+  bottom: 1rem;
+  right: 1rem;
+}
+
+/* Smooth transitions */
+.cover {
+  clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1), visibility 0s 1.2s;
+}
+
+.cover.opened {
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%));
+}
+
+.words>* {
+  animation: come-in .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.words> :nth-child(2) {
+  animation-delay: .5s;
+}
+
+.words> :nth-child(3) {
+  animation-delay: .75s;
+}
+
+.words> :nth-child(4) {
+  animation-delay: 1s;
+}
+
+.words> :nth-child(n+5) {
+  animation-delay: 1.2s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .5s;
+}
+
+@keyframes come-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    filter: blur(6px);
+  }
+}
+
+/* Responsive: chinna phone, tablet, landscape */
+.box p,
+.box h1,
+.box h2,
+.box span {
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.cover {
+  overflow-x: hidden;
+}
+
+@media (max-width: 380px) {
+  .layout {
+    width: calc(100% - 1rem);
+  }
+
+  .box {
+    padding: 1.5rem .75rem;
+  }
+
+  .cover .big {
+    font-size: 1.9rem;
+  }
+
+  .count b {
+    font-size: 1.4rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .cover {
+    padding: .5rem 1rem;
+  }
+
+  .cover .box {
+    width: min(48rem, 100%);
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1rem;
+  }
+
+  .cover .portrait,
+  .cover .couple {
+    width: min(100%, 75svh);
+    justify-self: center;
+  }
+
+  .cover .words {
+    gap: 0;
+  }
+
+  .cover .words p {
+    font-size: .85rem;
+    line-height: 1.5;
+  }
+
+  .cover .words .big {
+    font-size: 1.4rem;
+  }
+
+  .cover .pill.solid {
+    margin-top: .25rem;
+    padding-block: .25rem;
+  }
+}
+
+/* Language button card mela idikkaama */
+@media (max-width: 899px) {
+  .cover {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .cover .portrait,
+  .cover .couple {
+    width: min(10rem, 55%);
+  }
+
+  .cover {
+    padding-top: 1rem;
+  }
+
+  .cover .box {
+    padding-block: .75rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .toran {
+    display: none;
+  }
+
+  .cover {
+    padding: .5rem 6.5rem .5rem 1rem;
+  }
+
+  .tools {
+    right: .5rem;
+    bottom: .5rem;
+  }
+}
+
+/* Cover: peyar pakkam alangaaram */
+.cover .words {
+  width: 100%;
+  gap: .35rem;
+}
+
+.seal-mark {
+  width: 6.5rem;
+  aspect-ratio: 4/3;
+  flex-shrink: 0;
+  background: var(--foil) 0 0 / 250% 100%;
+  -webkit-mask: url(/monogram.png) center / contain no-repeat;
+  mask: url(/monogram.png) center / contain no-repeat;
+}
+
+.weds {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  width: min(17rem, 100%);
+  color: #a07c2c;
+}
+
+.weds::before,
+.weds::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a24a);
+}
+
+.weds::after {
+  scale: -1 1;
+}
+
+.savedate {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(19rem, 100%);
+  margin-top: .5rem;
+}
+
+.savedate span {
+  border-block: 1px solid #c9a24a;
+  padding: .25rem 0;
+  font-size: .85rem;
+}
+
+.savedate b {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  padding: 0 1rem;
+  color: var(--gold);
+}
+
+.where {
+  font-size: .85rem;
+}
+
+@media (max-width: 899px) {
+  .seal-mark {
+    display: none;
+  }
+
+  .savedate b {
+    font-size: 1.8rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 700px) {
+
+  .seal-mark,
+  .where {
+    display: none;
+  }
+
+  .savedate {
+    margin-top: 0;
+  }
+
+  .savedate b {
+    font-size: 1.5rem;
+  }
+}
+
+/* Pinnaadi A-P logo: varaiyum, minnum, mella asaiyum */
+.logo-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.logo-bg i {
+  width: min(92vw, 62rem);
+  aspect-ratio: 4/3;
+  opacity: .12;
+  background: linear-gradient(100deg, #b84a62 30%, #e8b84a 50%, #b84a62 70%) 0 0 / 250% 100%;
+  -webkit-mask: url(/monogram.png) center / contain no-repeat;
+  mask: url(/monogram.png) center / contain no-repeat;
+  animation: logo-draw 8s ease-in-out infinite alternate, shine 6s linear infinite, logo-breathe 7s ease-in-out infinite;
+}
+
+@keyframes logo-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  40%,
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes logo-breathe {
+  50% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+
+.cover .box {
+  background-color: #ffffffa6;
+}
+/* Cover: muhurtham time + light watermark */
+.when {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.logo-bg i {
+  opacity: .06;
+}
+.logo-bg {
+  display: none;
+}
