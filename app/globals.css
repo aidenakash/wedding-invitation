@@ -888,6 +888,7 @@ main[lang="ta"] .script {
 .cover .box {
   background-color: #ffffffa6;
 }
+
 /* Cover: muhurtham time + light watermark */
 .when {
   font-size: .9rem;
@@ -898,6 +899,79 @@ main[lang="ta"] .script {
 .logo-bg i {
   opacity: .06;
 }
+
 .logo-bg {
   display: none;
 }
+
+/* Petror peyar: ovvonnum thani line */
+.layout .box .kin {
+  white-space: pre-line;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.fun .vanakkam {
+  width: min(18rem, 90%);
+  overflow: visible;
+}
+
+.fun .bubble {
+  position: relative;
+  padding: .5rem 1.25rem;
+  border-radius: 99px;
+  background: #6e1f33;
+  color: #fff;
+  font-weight: 600;
+  animation: hop 1.6s ease-in-out infinite;
+}
+
+.fun .bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top-color: #6e1f33;
+  border-bottom: 0;
+}
+
+.fun .bow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bow 3s ease-in-out infinite;
+}
+
+.fun .bow.late {
+  animation-delay: .3s;
+}
+
+.fun .float {
+  opacity: 0;
+  animation: float 2.4s ease-out infinite;
+}
+
+@keyframes hop {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes bow {
+  50% {
+    transform: rotate(4deg) translateY(3px);
+  }
+}
+
+@keyframes float {
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-45px);
+  }
+}
+
