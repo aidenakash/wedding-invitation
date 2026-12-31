@@ -2,12 +2,10 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Inga irukkura peyar-la public/photos/ folder-la photos podu
+// couple.jpg + public/photos/ folder-la irukkura photos
 const PHOTOS = [
-  "/photos/1.jpg",
-  "/photos/2.jpg",
-  "/photos/3.jpg",
-  "/photos/4.jpg",
+  "/couple.jpg",
+  ...[1, 2, 3, 4, 5].map((n) => `/photos/${n}.jpg`),
 ];
 
 export default function Gallery() {
@@ -35,19 +33,47 @@ export default function Gallery() {
   const current = at % photos.length;
 
   return (
-    <button
-      className="gallery"
-      onClick={() => setAt(at + 1)}
-      aria-label="Next photo"
-    >
-      {photos.map((src, i) => (
-        <img
-          key={src}
-          src={src}
-          alt="Akash and Pushpalatha"
-          className={i === current ? "on" : ""}
-        />
-      ))}
-    </button>
+    <>
+      {/* mela irukkura thani photo box-a maraikkum (double aagaama) */}
+      <style>{`
+        .reveal:has(.ourphoto) { display: none; }
+        /* cards maadhiri: ivory mat + rettai gold border */
+        .gallery {
+          width: min(28rem, 100%);
+          aspect-ratio: 4 / 5;
+          border: 1px solid #b8943f;
+          border-radius: .5rem;
+          outline: 1px solid #b8943f88;
+          outline-offset: -9px;
+          background: #fffcf5;
+          box-shadow: 0 18px 40px #4a12202e;
+        }
+        /* photo frame fulla nirambum, gap illa */
+        .gallery img {
+          inset: 1rem;
+          width: calc(100% - 2rem);
+          height: calc(100% - 2rem);
+          object-fit: cover;
+          object-position: 50% 20%;
+          border-radius: .25rem;
+          scale: 1;
+          transition: opacity 1.2s ease;
+        }
+      `}</style>
+      <button
+        className="gallery"
+        onClick={() => setAt(at + 1)}
+        aria-label="Next photo"
+      >
+        {photos.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt="Akash and Pushpalatha"
+            className={i === current ? "on" : ""}
+          />
+        ))}
+      </button>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Lora, Noto_Serif_Tamil, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import "./family.css";
 
 const latin = Lora({
   subsets: ["latin"],
@@ -17,9 +18,22 @@ const script = Playfair_Display({
   variable: "--font-script",
 });
 
+const title = "Akash weds Pushpalatha";
+const description = "Friday, 12th February 2027 – V.P. Golden Mahal, Madurai";
+
+// Vercel la publish pannunaa address thaanaa varum
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  title: "Akash weds Pushpalatha",
-  description: "Friday, 12th February 2027 – V.P. Golden Mahal, Madurai",
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: title }],
+  },
 };
 
 export default function RootLayout({

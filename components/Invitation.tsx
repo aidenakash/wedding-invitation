@@ -8,6 +8,7 @@ import Space from "./Space";
 import Couple from "./Couple";
 import Gallery from "./Gallery";
 import Fun from "./Fun";
+import Watermark from "./Watermark";
 import { burst, Hearts } from "./Extras";
 import { content, DATE, MAP_URL, Lang } from "@/lib/wedding";
 
@@ -162,6 +163,7 @@ export default function Invitation() {
     <main lang={lang}>
       <audio ref={audio} src="/music.mp3" loop preload="auto" />
       <Space />
+      <Watermark />
       <Hearts />
       <div className="bar" aria-hidden />
 
@@ -184,6 +186,7 @@ export default function Invitation() {
 
       <div className={`cover ${open ? "opened" : ""}`} inert={open}>
         {!gone && <Space />}
+        {!gone && <Watermark />}
         <style>{`
           /* First card */
           .cover .box { border: 2px solid #c9a24a; outline: 1px solid #c9a24a88; outline-offset: 6px; background: linear-gradient(#fffdf8, #fff6f3); }
